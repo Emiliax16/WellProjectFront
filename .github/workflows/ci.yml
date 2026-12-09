@@ -26,6 +26,17 @@ jobs:
       - run: npm run build
         env:
           CI: true
+      # El build no debe incluir source maps, que se publicarían junto al resto
+      # (#54). Los desactiva GENERATE_SOURCEMAP=false en .env.production; este
+      # paso evita que vuelvan sin que nadie lo note.
+      - name: Build sin source maps
+        run: |
+          mapas=$(find build -name '*.map')
+          if [ -n "$mapas" ]; then
+            echo "::error::El build generó source maps, que no se deben publicar (#54)."
+            echo "$mapas"
+            exit 1
+          fi
       # Solo dependencias de runtime: react-scripts, Tailwind y las librerías de
       # test son de desarrollo y arrastran avisos que no viajan al bundle (#42).
       # Falla ante avisos altos o críticos, salvo los aceptados con su motivo en
