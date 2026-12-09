@@ -18,6 +18,7 @@ import { Skeleton } from '../../components/ui/skeleton'
 import { Avatar, AvatarFallback } from '../../components/ui/avatar'
 import { Separator } from '../../components/ui/separator'
 import { getActivityLogs } from '../../services/activityLogServices'
+import { resumenDeError } from '../../utils/apiErrors'
 import { cn } from '../../lib/utils'
 
 function ActivityLog() {
@@ -43,7 +44,7 @@ function ActivityLog() {
         total: response.total
       })
     } catch (err) {
-      console.error('Error loading activity logs:', err)
+      console.error('Error loading activity logs:', resumenDeError(err))
       setError('Error al cargar los registros de actividad')
     } finally {
       setLoading(false)

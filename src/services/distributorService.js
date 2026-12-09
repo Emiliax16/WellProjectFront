@@ -1,5 +1,6 @@
 import apiClient from "./index";
 import { distributorBack, userBack } from "../utils/routes.utils";
+import { resumenDeError } from "../utils/apiErrors";
 
 const {
   getDistributors,
@@ -34,7 +35,7 @@ const getDistributorDetailsById = async (token, companyId) => {
     );
     return response.data;
   } catch (error) {
-    console.error("Error fetching company details", error);
+    console.error("Error fetching company details", resumenDeError(error));
   }
 };
 

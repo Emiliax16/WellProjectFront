@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { getUserRole } from '../services/userServices';
+import { resumenDeError } from '../utils/apiErrors';
 import { useCookies } from 'react-cookie';
 
 const useDistributorStatus = () => {
@@ -21,7 +22,7 @@ const useDistributorStatus = () => {
       setIsDistributor(resultado);
       return resultado;
     } catch (error) {
-      console.error('Error al obtener el rol del usuario:', error);
+      console.error('Error al obtener el rol del usuario:', resumenDeError(error));
       setIsDistributor(false);
       return false;
     }

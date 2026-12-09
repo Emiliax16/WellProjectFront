@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useCookies } from 'react-cookie'
 import { getClientWells } from '../../../services/clientServices'
 import { activateWell } from '../../../services/wellServices'
+import { resumenDeError } from '../../../utils/apiErrors'
 import { useAuth } from '../../../context/AuthContext'
 import useError from '../../../hooks/useError'
 import { DataTable } from '../../../components/DataTable'
@@ -38,7 +39,7 @@ function ClientWells() {
       const response = await getClientWells(cookies.token, clientId, 0, 100)
       setWells(response.rows || [])
     } catch (err) {
-      console.log(err)
+      console.log(resumenDeError(err))
       setError(WellsText.data.error)
     } finally {
       setLoading(false)
@@ -55,7 +56,7 @@ function ClientWells() {
       // Refresh the list after activation
       fetchClientWells()
     } catch (error) {
-      console.log(error)
+      console.log(resumenDeError(error))
       setError('Error al cambiar el estado del pozo')
     }
   }

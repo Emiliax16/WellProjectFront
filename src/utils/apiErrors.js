@@ -30,3 +30,14 @@ export const mensajeDeError = (error, porDefecto = 'Ocurrió un error. Intenta d
   if (status >= 500) return mensajeDelBackend(data) || MENSAJE_ERROR_SERVIDOR;
   return mensajeDelBackend(data) || porDefecto;
 };
+
+// Resume un error para imprimirlo en la consola. El error de axios trae en
+// `config` el header Authorization, con el token de la sesión, y el body
+// enviado, que en el login incluye la contraseña. Imprimirlo completo los
+// dejaba a la vista de quien abriera la consola (issue #53), así que solo se
+// conservan el mensaje y el código HTTP, que bastan para diagnosticar.
+export const resumenDeError = (error) => {
+  const mensaje = typeof error === 'string' ? error : error?.message || 'Error sin mensaje';
+  const estado = error?.response?.status;
+  return estado ? `${mensaje} (HTTP ${estado})` : mensaje;
+};

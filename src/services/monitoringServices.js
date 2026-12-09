@@ -1,4 +1,5 @@
 import apiClient from './index';
+import { resumenDeError } from '../utils/apiErrors';
 
 /**
  * Obtiene el estado de comunicación de todos los pozos activos
@@ -11,7 +12,7 @@ export const getWellsStatus = async (token) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Error fetching wells status:', error);
+    console.error('Error fetching wells status:', resumenDeError(error));
     throw error;
   }
 };

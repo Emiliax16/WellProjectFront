@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useCookies } from 'react-cookie'
 import useError from '../../../hooks/useError'
 import { getAllDistributors } from '../../../services/distributorService'
+import { resumenDeError } from '../../../utils/apiErrors'
 import { DataTable } from '../../../components/DataTable'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
@@ -23,7 +24,7 @@ function DistributorList() {
       const distributors = await getAllDistributors(cookies.token)
       setDistributors(distributors)
     } catch (error) {
-      console.log('Error fetching distributors', error)
+      console.log('Error fetching distributors', resumenDeError(error))
       setError('Error al cargar las distribuidoras')
     } finally {
       setLoading(false)

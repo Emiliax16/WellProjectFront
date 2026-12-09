@@ -21,6 +21,7 @@ import { Avatar, AvatarFallback } from '../../components/ui/avatar'
 import { getGlobalStats } from '../../services/statsServices'
 import { getActivityLogs } from '../../services/activityLogServices'
 import { getWellsStatus } from '../../services/monitoringServices'
+import { resumenDeError } from '../../utils/apiErrors'
 import { WellsStatusPanel } from '../../components/WellsStatusPanel'
 import { cn } from '../../lib/utils'
 
@@ -48,7 +49,7 @@ function AdminNew() {
         setActivityLogs(logsResponse.data)
         setWellsStatus(wellsStatusData)
       } catch (err) {
-        console.error('Error loading data:', err)
+        console.error('Error loading data:', resumenDeError(err))
         setError('Error al cargar los datos')
       } finally {
         setLoading(false)

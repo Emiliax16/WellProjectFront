@@ -1,4 +1,5 @@
 import apiClient from './index';
+import { resumenDeError } from '../utils/apiErrors';
 
 /**
  * Get global statistics for the dashboard
@@ -14,7 +15,7 @@ export const getGlobalStats = async (token) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Error fetching global stats:', error);
+    console.error('Error fetching global stats:', resumenDeError(error));
     throw error;
   }
 };

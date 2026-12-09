@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { getCompaniesByDistributor } from '../../../services/companyServices';
+import { resumenDeError } from '../../../utils/apiErrors';
 import { useCookies } from 'react-cookie';
 import useError from '../../../hooks/useError';
 import { DataTable } from '../../../components/DataTable';
@@ -25,7 +26,7 @@ function CompaniesByDistributor() {
       const companies = await getCompaniesByDistributor(cookies.token, distributorId);
       setCompanies(companies);
     } catch (error) {
-      console.log('Error fetching companies', error);
+      console.log('Error fetching companies', resumenDeError(error));
       setError('Error al cargar las empresas de la distribuidora');
     } finally {
       setLoading(false);

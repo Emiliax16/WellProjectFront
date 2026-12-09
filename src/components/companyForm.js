@@ -23,7 +23,7 @@ import {
   Inbox,
   AlertCircle,
 } from 'lucide-react'
-import { mensajeDeError } from '../utils/apiErrors';
+import { mensajeDeError, resumenDeError } from '../utils/apiErrors';
 
 function CompanyForm({
   companyInfo = {
@@ -64,7 +64,7 @@ function CompanyForm({
         const filteredRole = rolesData.filter((role) => role.type === 'company')
         setRoleCompany(filteredRole)
       } catch (error) {
-        console.error('Error fetching roles:', error)
+        console.error('Error fetching roles:', resumenDeError(error))
         setError('No se pudieron cargar los roles.')
       }
     }
@@ -97,7 +97,7 @@ function CompanyForm({
           navigate(`/${companyFront.urlCompanies}`)
         }
       } catch (error) {
-        console.log(error)
+        console.log(resumenDeError(error))
         const message = mensajeDeError(error)
         setError(message)
       }

@@ -16,7 +16,7 @@ import useError from '../hooks/useError';
 import useSuccess from '../hooks/useSuccess';
 import useLoading from '../hooks/useLoading';
 import { postContactRequest } from '../services/landingPageServices';
-import { mensajeDeError } from '../utils/apiErrors';
+import { mensajeDeError, resumenDeError } from '../utils/apiErrors';
 
 export function LandingPage() {
   const { error, setError } = useError();
@@ -39,7 +39,7 @@ export function LandingPage() {
       setSuccess('Mensaje enviado correctamente');
       reset();
     } catch (error) {
-      console.log(error)
+      console.log(resumenDeError(error))
       setError(mensajeDeError(error, 'Error al enviar el mensaje'));
     } finally {
       setLoading(false);
