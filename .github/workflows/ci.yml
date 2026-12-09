@@ -28,5 +28,7 @@ jobs:
           CI: true
       # Solo dependencias de runtime: react-scripts, Tailwind y las librerías de
       # test son de desarrollo y arrastran avisos que no viajan al bundle (#42).
+      # Falla ante avisos altos o críticos, salvo los aceptados con su motivo en
+      # auditoria-excepciones.json.
       - name: Auditoría de dependencias de runtime
-        run: npm audit --omit=dev --audit-level=high
+        run: node scripts/auditoria.js
