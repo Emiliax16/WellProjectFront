@@ -1,0 +1,26 @@
+[
+  {
+    "ghsa": "GHSA-x8j4-g9rr-8j87",
+    "paquete": "react-router",
+    "motivo": "El cálculo de matchRoutes, que <Routes> ejecuta en cada navegación, crece de forma cuadrática con las barras repetidas de la ruta. La app no tiene SSR: ese cálculo corre solo en el navegador de quien abre la URL, así que no hay un servidor que saturar y el efecto se limita a demorar esa pestaña. Medido con las rutas de src/index.js y react-router 6.30.6, una ruta armada de 8.000 caracteres tarda unos 20 ms en resolverse y una de 64.000, cerca de 1,2 s. Se corrige con la migración a react-router 7.",
+    "revisarAntesDe": "2027-03-31"
+  },
+  {
+    "ghsa": "GHSA-wrjc-x8rr-h8h6",
+    "paquete": "react-router",
+    "motivo": "Requiere pasar a navigate() o <Link> una ruta que controle un tercero. La app no usa <Link>, y cada destino de navigate() y <Navigate> es -1, un literal o una plantilla cuyo primer segmento es fijo (por ejemplo /clients/, /companies/ o /distributors/); los ids y códigos que vienen de la URL o de la API van después de ese prefijo y no pueden convertir la ruta en una URL externa. Ningún parámetro de búsqueda se usa como destino: Login solo compara sesion con 'vencida' y usePagination lee page y size como números.",
+    "revisarAntesDe": "2027-03-31"
+  },
+  {
+    "ghsa": "GHSA-337j-9hxr-rhxg",
+    "paquete": "react-router",
+    "motivo": "Solo afecta la hidratación de errores después de un render en servidor (deserializeErrors, que llaman createBrowserRouter y createHashRouter). La app es un sitio estático en modo declarativo: monta <BrowserRouter> con <Routes> y createRoot, sin data routers ni render en servidor, así que ese código no se ejecuta.",
+    "revisarAntesDe": "2027-03-31"
+  },
+  {
+    "ghsa": "GHSA-7m2v-44vx-v55w",
+    "paquete": "react-router",
+    "motivo": "Afecta a redirect() en loaders y actions de los modos Data y Framework cuando el destino viene de un tercero. La app no usa data routers, loaders, actions ni redirect(): navega con navigate() y <Navigate> hacia destinos armados por el propio código.",
+    "revisarAntesDe": "2027-03-31"
+  }
+]
