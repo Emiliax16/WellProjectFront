@@ -1,4 +1,5 @@
 import apiClient from './index';
+import { resumenDeError } from '../utils/apiErrors';
 
 /**
  * Get activity logs with pagination support
@@ -16,7 +17,7 @@ export const getActivityLogs = async (token, page = 0, size = 25) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Error fetching activity logs:', error);
+    console.error('Error fetching activity logs:', resumenDeError(error));
     throw error;
   }
 };

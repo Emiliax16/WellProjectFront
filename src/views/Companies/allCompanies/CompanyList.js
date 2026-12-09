@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getAllCompanies } from '../../../services/companyServices'
+import { resumenDeError } from '../../../utils/apiErrors'
 import { useCookies } from 'react-cookie'
 import useError from '../../../hooks/useError'
 import { DataTable } from '../../../components/DataTable'
@@ -23,7 +24,7 @@ function CompanyList() {
       const companies = await getAllCompanies(cookies.token)
       setCompanies(companies)
     } catch (error) {
-      console.log('Error fetching companies', error)
+      console.log('Error fetching companies', resumenDeError(error))
       setError('Error al cargar las empresas')
     } finally {
       setLoading(false)

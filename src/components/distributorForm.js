@@ -22,7 +22,7 @@ import {
   Inbox,
   AlertCircle,
 } from 'lucide-react'
-import { mensajeDeError } from '../utils/apiErrors';
+import { mensajeDeError, resumenDeError } from '../utils/apiErrors';
 
 function DistributorForm({
   distributorInfo = {
@@ -61,7 +61,7 @@ function DistributorForm({
         const filteredRole = rolesData.filter((role) => role.type === 'distributor')
         setRoleDistributor(filteredRole)
       } catch (error) {
-        console.error('Error fetching roles:', error)
+        console.error('Error fetching roles:', resumenDeError(error))
         setError('No se pudieron cargar los roles.')
       }
     }
@@ -87,7 +87,7 @@ function DistributorForm({
         await postNewDistributor(cookies.token, data, distributorInfo.id)
         navigate(`/admin`)
       } catch (error) {
-        console.log(error)
+        console.log(resumenDeError(error))
         const message = mensajeDeError(error)
         setError(message)
       }

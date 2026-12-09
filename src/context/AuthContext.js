@@ -7,6 +7,7 @@ import { getUserRole } from '../services/userServices';
 import { getRedirectionPath } from '../strategies/redirectionStrategy';
 import { registrarSesionVencida } from '../services';
 import { baseUrl, auth } from '../utils/routes.utils';
+import { resumenDeError } from '../utils/apiErrors';
 import useLoading from '../hooks/useLoading';
 import useAdminStatus from '../hooks/useAdminStatus';
 import useCompanyStatus from '../hooks/useCompanyStatus';
@@ -62,7 +63,7 @@ export const AuthProvider = ({ children }) => {
             ]);
             setUser(response);
         } catch (error) {
-            console.error('Failed to fetch user details:', error);
+            console.error('Failed to fetch user details:', resumenDeError(error));
         } finally {
             setLoading(false);
             setRestaurandoSesion(false);
@@ -139,7 +140,7 @@ export const AuthProvider = ({ children }) => {
                 isDistributor: isDistributorNuevo,
             };
         } catch (error) {
-            console.error('Login failed:', error.response ? error.response.data : error);
+            console.error('Login failed:', resumenDeError(error));
             throw error;
         } finally {
             setLoading(false);

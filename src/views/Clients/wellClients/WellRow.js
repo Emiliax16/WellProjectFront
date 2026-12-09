@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom"
 import { useAuth } from '../../../context/AuthContext';
 import { useCookies } from 'react-cookie';
 import { activateWell } from '../../../services/wellServices';
+import { resumenDeError } from '../../../utils/apiErrors';
 import useError from '../../../hooks/useError';
 import useSuccess from '../../../hooks/useSuccess';
 import Alerts from '../../../components/Alerts';
@@ -32,8 +33,6 @@ function WellRow({ well }) {
   }
 
   const isActivationAllowed = (well) => {
-    console.log('this is the well');  
-    console.log(well);
     return Boolean(well?.rutEmpresa && well?.rutUsuario && well?.password);
   };
   
@@ -46,7 +45,7 @@ function WellRow({ well }) {
       setActive(!active);
       setSuccess(WellRowText.alerts.success);
     } catch (error) {
-      console.log(error);
+      console.log(resumenDeError(error));
       setError(WellRowText.alerts.error);
     }
   }

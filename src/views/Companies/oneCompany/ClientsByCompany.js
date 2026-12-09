@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { getClientsByCompany } from '../../../services/clientServices'
+import { resumenDeError } from '../../../utils/apiErrors'
 import { useCookies } from 'react-cookie'
 import useError from '../../../hooks/useError'
 import { DataTable } from '../../../components/DataTable'
@@ -24,7 +25,7 @@ function ClientsByCompany() {
       const clients = await getClientsByCompany(cookies.token, companyId)
       setClients(clients)
     } catch (error) {
-      console.log('Error fetching clients', error)
+      console.log('Error fetching clients', resumenDeError(error))
       setError('Error al cargar los clientes de la empresa')
     } finally {
       setLoading(false)

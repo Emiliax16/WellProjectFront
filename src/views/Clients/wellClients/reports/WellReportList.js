@@ -26,7 +26,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import * as XLSX from 'xlsx'
-import { mensajeDeError } from '../../../../utils/apiErrors';
+import { mensajeDeError, resumenDeError } from '../../../../utils/apiErrors';
 
 function WellReportList() {
   const { clientId, code } = useParams()
@@ -53,7 +53,7 @@ function WellReportList() {
         const wellData = await getClientWell(cookies.token, clientId, code)
         setWell(wellData)
       } catch (error) {
-        console.error('Error fetching well', error)
+        console.error('Error fetching well', resumenDeError(error))
         setError('Error cargando los datos del pozo.')
       } finally {
         setLoading(false)
@@ -81,7 +81,7 @@ function WellReportList() {
       )
       setWellReports(reports.rows || [])
     } catch (error) {
-      console.log('Error fetching well reports', error)
+      console.log('Error fetching well reports', resumenDeError(error))
       setError('Error cargando los reportes del pozo.')
     } finally {
       setLoading(false)
@@ -124,7 +124,7 @@ function WellReportList() {
       setSelectedReports([])
       fetchWellReports()
     } catch (error) {
-      console.error('Error enviando reportes:', error)
+      console.error('Error enviando reportes:', resumenDeError(error))
       setError(mensajeDeError(error, 'Error enviando los reportes.'))
     } finally {
       setSendingReports(false)
@@ -203,7 +203,7 @@ function WellReportList() {
       setSelectedReports([])
       fetchWellReports()
     } catch (error) {
-      console.error('Error eliminando reportes:', error)
+      console.error('Error eliminando reportes:', resumenDeError(error))
       setError(mensajeDeError(error, 'Error eliminando los reportes.'))
     } finally {
       setDeletingReports(false)

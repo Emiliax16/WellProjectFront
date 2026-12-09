@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getAllClients } from '../../../services/clientServices'
+import { resumenDeError } from '../../../utils/apiErrors'
 import { useCookies } from 'react-cookie'
 import useError from '../../../hooks/useError'
 import { DataTable } from '../../../components/DataTable'
@@ -23,7 +24,7 @@ function ClientList() {
       const clients = await getAllClients(cookies.token)
       setClients(clients)
     } catch (error) {
-      console.log('Error fetching clients', error)
+      console.log('Error fetching clients', resumenDeError(error))
       setError('Error al cargar los clientes')
     } finally {
       setLoading(false)

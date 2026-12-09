@@ -1,5 +1,6 @@
 import apiClient  from './index';
 import { clientBack, clientFront, wellBack, userBack, companyBack } from '../utils/routes.utils';
+import { resumenDeError } from '../utils/apiErrors';
 
 const { getClients, getDetails, putClient, deleteClient } = clientBack;
 const { urlClients } = clientFront;
@@ -45,7 +46,7 @@ const getClientDetails = async (token) => {
       })
     return response.data
   } catch (error) {
-    console.error('Error fetching client details', error)
+    console.error('Error fetching client details', resumenDeError(error))
   }
 }
 
@@ -59,7 +60,7 @@ const getClientDetailsById = async (token, clientId) => {
       })
     return response.data
   } catch (error) {
-    console.error('Error fetching client details', error)
+    console.error('Error fetching client details', resumenDeError(error))
   }
 }
 
@@ -75,7 +76,7 @@ const getClientWells = async (token, clientId, page, size) => {
       })
     return response.data
   } catch (error) {
-    console.error('Error fetching client wells', error)
+    console.error('Error fetching client wells', resumenDeError(error))
   }
 }
 
@@ -91,7 +92,7 @@ const getClientWell = async (token, clientId, wellCode) => {
       })
     return response.data
   } catch (error) {
-    console.error('Error fetching client well', error)
+    console.error('Error fetching client well', resumenDeError(error))
   }
 }
 

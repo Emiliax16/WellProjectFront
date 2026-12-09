@@ -24,7 +24,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react'
-import { mensajeDeError } from '../utils/apiErrors';
+import { mensajeDeError, resumenDeError } from '../utils/apiErrors';
 
 function UserForm({
   userInfo = {
@@ -67,7 +67,7 @@ function UserForm({
         }
         setRoles(filteredRoles)
       } catch (error) {
-        console.error('Error fetching roles:', error)
+        console.error('Error fetching roles:', resumenDeError(error))
         setError('No se pudieron cargar los roles.')
       }
     }
@@ -99,7 +99,7 @@ function UserForm({
           navigate(`/${clientFront.urlClients}`)
         }
       } catch (error) {
-        console.log(error)
+        console.log(resumenDeError(error))
         const message = mensajeDeError(error)
         setError(message)
       } finally {
